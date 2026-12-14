@@ -16,7 +16,7 @@ moira up --help
 
 If your shell cannot find `moira`, run `uv tool update-shell` and open a new terminal.
 
-## 2. Start The Local Product
+## 2. Start the local stack
 
 ```bash
 mkdir my-moiraweave-workspace
@@ -61,6 +61,70 @@ Open `http://localhost:3000/agents`, then sign in with:
 admin / demo-password
 ```
 
+## 3. Send your first message
+
+Select **demo-agent** in **Agents**, start a session and send “hello”.
+The demo echoes your message. It exercises dispatch and artifact tracking
+without downloading a model. Choose **Inspect** on the reply, then **Open Run**
+to view its timeline.
+
+For a real conversation, [connect a local Ollama model](local-assistant.md).
+The second workload in this screenshot appears after following that guide.
+
+![Workloads with the echo service and an optional local assistant](assets/workloads.png)
+
+For a terminal-only smoke test, use one command that creates a session when
+needed, sends the message, and watches the associated run:
+
+```bash
+moira agent chat demo-agent "hello from the CLI" --watch
+```
+
+If the local stack does not start cleanly, run:
+
+```bash
+moira doctor
+```
+
+For automation, use `moira doctor --json`.
+
+Both the CLI and dashboard expose a deployment readiness guide. In the CLI it is
+printed after the doctor checks and returned as `action_guide` in JSON output.
+In Operations Center it appears next to the operational snapshot. For real
+agents, this guide turns missing secrets, Docker/Compose issues, worker
+dispatch, runtime reachability, and deployment record gaps into concrete next
+commands without exposing secret values.
+
+If you run development builds or private registries, override platform images in
+`.env` with `MOIRAWEAVE_API_GATEWAY_IMAGE`, `MOIRAWEAVE_WORKER_IMAGE`, and
+`MOIRAWEAVE_UI_IMAGE`. `moira doctor` checks whether required images are locally
+available or pullable before Docker starts.
+
+Official images are built and pushed by GitHub Actions. GHCR package visibility
+is a separate setting: the packages must be public for anonymous `docker pull`
+and first-run `moira up` to work without a registry login.
+
+## 4. Explore the dashboard
+
+| Task | Where to go |
+| --- | --- |
+| Register an agent or pipeline | **Workloads → New workload** |
+| Continue a conversation | **Agents → Sessions** |
+| Check the result of a request | **Runs** and the linked run ID |
+| Find the output of a run | **Artifacts**, filtered by session or run |
+| Diagnose a stalled message | **Operations → Health** and **Alerts** |
+| Manage access | **Security → Users**, **Teams** or **API keys** |
+
+![Run IDs, workloads and completion states in the run history](assets/runs.png)
+
+Check the selected environment before changing a deployment. Local Compose
+uses `local`. In **Operations**, verify worker availability and storage health
+before investigating the agent endpoint.
+
+![System health and environment status in Operations](assets/operations.png)
+
+## Accounts and access
+
 The local demo user has the `admin` role by default. Admins can create
 persistent users, teams, and team memberships from Security or from the CLI:
 
@@ -99,7 +163,7 @@ when automation credentials need replacement; the old key is revoked and the new
 secret is also shown once.
 Static bootstrap keys are still supported through `MOIRA_API_KEYS` with
 comma-separated `key:subject:role` entries. The dashboard resolves the active
-credential with `GET /auth/me`, shows the current role in the header, and
+credential with `GET /auth/me`, shows the account in the navigation panel, and
 disables actions that need a higher role before they fail server-side.
 
 Check the active credential and environment summary from the terminal:
@@ -109,74 +173,7 @@ moira security me
 moira env list
 ```
 
-For a terminal-only smoke test, use one command that creates a session when
-needed, sends the message, and watches the associated run:
-
-```bash
-moira agent chat demo-agent "hello from the CLI" --watch
-```
-
-If the local stack does not start cleanly, run:
-
-```bash
-moira doctor
-```
-
-For automation, use `moira doctor --json`.
-
-Both the CLI and dashboard expose a deployment readiness guide. In the CLI it is
-printed after the doctor checks and returned as `action_guide` in JSON output.
-In Operations Center it appears next to the operational snapshot. For real
-agents, this guide turns missing secrets, Docker/Compose issues, worker
-dispatch, runtime reachability, and deployment record gaps into concrete next
-commands without exposing secret values.
-
-If you run development builds or private registries, override platform images in
-`.env` with `MOIRAWEAVE_API_GATEWAY_IMAGE`, `MOIRAWEAVE_WORKER_IMAGE`, and
-`MOIRAWEAVE_UI_IMAGE`. `moira doctor` checks whether required images are locally
-available or pullable before Docker starts.
-
-Official images are built and pushed by GitHub Actions. GHCR package visibility
-is a separate setting: the packages must be public for anonymous `docker pull`
-and first-run `moira up` to work without a registry login.
-
-## 3. Use The Product Flow
-
-In the dashboard:
-
-- Workloads: create workloads from templates, then jump directly to preflight
-  or the agent console. Agent templates show runtime-owned capabilities such as
-  web search, browser automation, terminal access, MCP, messaging, and external
-  channels before the workload is created.
-- Operations: run preflight, view recommended actions, inspect deployment
-  records, view deployment plans, sync deployment records, and review
-  deployment operation history. Select the environment first: `local` for
-  `moira up`, or `dev`/`staging`/`prod` for cluster and external runtimes.
-  Preflight separates Postgres, Redis, worker dispatch, environment-scoped
-  deployment records, secrets, and runtime reachability so queued agent turns
-  have an actionable cause. The readiness guide summarizes those checks as
-  next commands such as setting missing secret names, syncing deployment records,
-  checking worker logs, or inspecting runtime logs. The Command Companion next
-  to deployment metadata shows the exact local, Kubernetes, or external runtime
-  commands for the selected workload and environment.
-- Agents: the first agent and existing session are selected automatically; start
-  the first session from the empty-state CTA, send a message, cancel/retry a
-  turn, watch session health, and follow the exact linked run status even when
-  prompts repeat.
-- Runs: inspect event timelines, payloads, results, cancellation, and artifacts.
-- Artifacts: browse by workload, session, run, and content type; inspect
-  metadata, preview/download local or PVC-backed files, follow run links, jump
-  back to the exact agent session when available, and copy artifact references.
-- Audit: query sensitive actions such as deployment syncs, run cancellation,
-  agent/channel messages, and artifact access through `/v1/audit-events`.
-
-The simple product loop is:
-
-```text
-create workload -> deploy/connect runtime -> interact -> observe -> correct
-```
-
-## Hermes And OpenClaw
+## Hermes and OpenClaw
 
 For real agent runtimes, create them from the UI templates or CLI manifests.
 `moira init` and `moira demo agent` remain available when you want explicit

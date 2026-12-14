@@ -7,25 +7,25 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
-  logo: assets/banner.svg
-  favicon: assets/banner.svg
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
   palette:
     # Light mode (default)
     - scheme: default
-      primary: blue
-      accent: cyan
+      primary: custom
+      accent: custom
       toggle:
         icon: material/lightbulb-outline
         name: Switch to dark mode
     # Dark mode
     - scheme: slate
-      primary: blue
-      accent: cyan
+      primary: custom
+      accent: custom
       toggle:
         icon: material/lightbulb
         name: Switch to light mode
   font:
-    text: Manrope
+    text: IBM Plex Sans
     code: IBM Plex Mono
   features:
     - navigation.instant
@@ -74,6 +74,7 @@ nav:
   - Home: index.md
   - Getting Started:
       - Quickstart: quickstart.md
+      - Local assistant with Ollama: local-assistant.md
       - Deploy Hermes: deploy-hermes.md
       - Full Deployment Trial: full-deployment-trial.md
       - Concepts: concepts.md

@@ -4,8 +4,12 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue)](https://moiraweave-labs.github.io/moiraweave-docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Public documentation site for MoiraWeave, the self-hosted AI workload and agent
-operations platform.
+[Read the documentation](https://moiraweave-labs.github.io/moiraweave-docs/) · [Start the demo](https://moiraweave-labs.github.io/moiraweave-docs/quickstart/) · [Run a local model](https://moiraweave-labs.github.io/moiraweave-docs/local-assistant/)
+
+These guides cover the first message, live run diagnostics and deployment
+of agents on infrastructure you control.
+
+![The workload registry with two healthy agent services](docs/assets/workloads.png)
 
 ## What this repository contains
 
