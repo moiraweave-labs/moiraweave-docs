@@ -3,25 +3,18 @@
 This guide gets you from an empty directory to a local MoiraWeave stack with a
 working demo agent, dashboard, runs, events, and artifacts.
 
-## Prerequisites
+## 1. Install the CLI
 
-- Python 3.13 or newer
-- `uv`
-- Docker and Docker Compose
-
-## 1. Install The CLI
+Use Git, uv and Docker with Compose. The PyPI release 0.3.1 lacks
+`moira up`. This command replaces any existing uv installation of the CLI
+with a tested revision that binds local services to 127.0.0.1.
 
 ```bash
-uv tool install moiraweave-cli
-moira --help
+uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@ce2987d1df9dd62719e22ce5fbec80a3f381c1b3
+moira up --help
 ```
 
-`uv tool install moiraweave-cli` uses PyPI to install the CLI. PyPI is not part
-of the running MoiraWeave platform: `moira up`, Compose, Kubernetes, API
-Gateway, worker, UI, and workloads use GHCR images and the OCI Helm chart. If
-PyPI is unavailable, install the CLI from a local checkout with `uv tool install
-.` inside `moiraweave-cli`, or use the published CLI image
-`ghcr.io/moiraweave-labs/moiraweave-cli:latest` in CI or controller contexts.
+If your shell cannot find `moira`, run `uv tool update-shell` and open a new terminal.
 
 ## 2. Start The Local Product
 
@@ -332,8 +325,8 @@ and performs Helm/kubectl work.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `moira` command not found | CLI is not installed in the active shell | Re-run `uv tool install moiraweave-cli` |
-| `uv tool install moiraweave-cli` cannot reach PyPI | PyPI/network access is unavailable, or the CLI package has not been published yet | Install from a local `moiraweave-cli` checkout with `uv tool install .`, or use the published CLI image for CI/controller operations |
+| `moira` command not found | CLI directory missing from PATH | Run `uv tool update-shell` and restart the shell |
+| `No such command up` | Legacy CLI installed | Repeat step 1 and check `moira up --help` |
 | `moira up` stops before Docker starts | `moira doctor` found a blocking local issue | Fix the ERROR rows from `moira doctor`, then rerun `moira up` |
 | `moira up` cannot start containers | Docker is stopped or the port is busy | Run `moira doctor`, start Docker, and check ports 8000/3000/5432/6379 |
 | `moira doctor` reports official images unavailable | GHCR images were pushed but package visibility is not public | In GitHub Packages, set `moiraweave/api-gateway`, `moiraweave/worker`, and `moiraweave-ui` to public, then rerun `moira doctor` |
@@ -351,3 +344,12 @@ and performs Helm/kubectl work.
 | `/ready` shows `run_queue: degraded` | Worker consumer group is missing or no worker is attached | Start/restart the worker and check Redis connectivity |
 | Agent message stays queued | Worker is stopped, Redis is unavailable, or no worker consumer is attached | Run Operations preflight and check `worker_dispatch`, `/ready`, worker logs, and Redis connectivity |
 | Agent run fails after dispatch timeout | Runtime did not acknowledge quickly | Configure adapter paths or return an early ack before long work |
+
+## Stop the local stack
+
+Run `moira doctor` to diagnose startup issues. To stop the demo and retain
+its data, run this from the workspace. Restart with `moira up`.
+
+```bash
+docker compose -f docker-compose.yml -f .moiraweave/deploy/docker-compose.workloads.yml down
+```
