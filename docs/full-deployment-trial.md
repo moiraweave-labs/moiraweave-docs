@@ -42,7 +42,7 @@ Use Git, uv and Docker with Compose. The command below replaces an existing
 uv tool installation of the CLI with the revision used in this guide.
 
 ```bash
-uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@87c94efab41c2c1990f5616dd61399937ee15e1d
+uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@60015bacf13474d8241f83fa4dbe8d924d9350ba
 helm version
 kubectl version --client
 ```

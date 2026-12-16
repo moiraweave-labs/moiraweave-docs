@@ -9,7 +9,7 @@ Use Git, uv and Docker with Compose. The command below replaces an existing
 uv tool installation of the CLI with the revision used in this guide.
 
 ```bash
-uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@87c94efab41c2c1990f5616dd61399937ee15e1d
+uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@60015bacf13474d8241f83fa4dbe8d924d9350ba
 moira up --help
 ```
 
@@ -104,7 +104,23 @@ before investigating the agent endpoint.
 
 ![System health and environment status in Operations](assets/operations.png)
 
-## 5. Stop or restart
+## 5. Run a second workspace
+
+Keep the first stack running while you create the second. Setup can then
+choose free ports. From the parent directory, run the setup and startup
+steps again with a different path. Check the URL printed for each workspace.
+
+Each new workspace gets a unique Compose project name, network and data
+volumes, even if both directories are named `demo`. Leave
+`COMPOSE_PROJECT_NAME` unset to use these generated names. Existing
+workspaces keep their original settings.
+
+To copy data, use [backup and restore](https://github.com/moiraweave-labs/moiraweave-cli#back-up-and-recover-a-local-workspace).
+A direct directory copy also copies the project name. Restore generates a
+new name for workspaces created by this CLI. Check the restored ports in
+`.env` before starting both copies together.
+
+## 6. Stop or restart
 
 From the same directory, run `moira down`. This removes the workspace
 containers and keeps your data. Run `moira up` to return. Stop any external
