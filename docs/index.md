@@ -5,7 +5,7 @@ to a shared dashboard. Pick a message to see what the worker ran, when it
 finished and which artifacts it produced.
 
 [Start the demo](quickstart.md){ .md-button .md-button--primary }
-[Connect a local model](local-assistant.md){ .md-button }
+[Create a model agent](model-agent.md){ .md-button }
 
 ![A two-turn conversation with an Ollama model and links to both runs](assets/conversation.png)
 
@@ -14,6 +14,8 @@ finished and which artifacts it produced.
 | What you want to do | Guide |
 | --- | --- |
 | Test a local stack without model credentials | [First message and run history](quickstart.md) |
+| Ask questions about your files | [Create a model agent](model-agent.md) |
+| Automate a follow-up and investigate late runs | [Schedule a message](schedules.md) |
 | Use an existing model on a Linux workstation | [Local assistant with Ollama](local-assistant.md) |
 | Give the runtime its own tools and workspace | [Deploy Hermes](deploy-hermes.md) |
 | Integrate a custom agent | [Agent runtime integrations](agent-runtime-integrations.md) |

@@ -74,7 +74,10 @@ nav:
   - Home: index.md
   - Getting Started:
       - Quickstart: quickstart.md
-      - Local assistant with Ollama: local-assistant.md
+      - Create a model agent: model-agent.md
+      - Schedule a message: schedules.md
+      - Workspace operations: operations.md
+      - Host Ollama adapter: local-assistant.md
       - Deploy Hermes: deploy-hermes.md
       - Full Deployment Trial: full-deployment-trial.md
       - Concepts: concepts.md

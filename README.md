@@ -4,7 +4,7 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue)](https://moiraweave-labs.github.io/moiraweave-docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[Read the documentation](https://moiraweave-labs.github.io/moiraweave-docs/) · [Start the demo](https://moiraweave-labs.github.io/moiraweave-docs/quickstart/) · [Run a local model](https://moiraweave-labs.github.io/moiraweave-docs/local-assistant/)
+[Read the documentation](https://moiraweave-labs.github.io/moiraweave-docs/) · [Start the demo](https://moiraweave-labs.github.io/moiraweave-docs/quickstart/) · [Create a model agent](docs/model-agent.md) · [Schedule a message](docs/schedules.md)
 
 These guides cover the first message, live run diagnostics and deployment
 of agents on infrastructure you control.
