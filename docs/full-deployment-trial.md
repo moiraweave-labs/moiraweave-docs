@@ -38,12 +38,11 @@ one Linux VM. Managed Kubernetes works too; skip the k3s section and point
 
 ## 1. Prepare The Operator Machine
 
-Use Git, uv and Docker with Compose. The PyPI release 0.3.1 lacks
-`moira up`. This command replaces any existing uv installation of the CLI
-with a tested revision that binds local services to 127.0.0.1.
+Use Git, uv and Docker with Compose. The command below replaces an existing
+uv tool installation of the CLI with the revision used in this guide.
 
 ```bash
-uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@ce2987d1df9dd62719e22ce5fbec80a3f381c1b3
+uv tool install --force --python 3.13 git+https://github.com/moiraweave-labs/moiraweave-cli.git@87c94efab41c2c1990f5616dd61399937ee15e1d
 helm version
 kubectl version --client
 ```

@@ -75,4 +75,4 @@ without prior context.
 | Docker recreated the worker or gateway | Restart the adapter to refresh the allowed IPs. Check the generated manifest if the bridge changed. |
 | A second request returns 503 | Wait for the active turn to finish. This example handles one generation at a time. |
 
-Stop the adapter with Ctrl+C. See the [adapter source and manifest](https://github.com/moiraweave-labs/moiraweave/tree/main/examples/workloads/ollama) for the HTTP contract.
+Stop the adapter with Ctrl+C. If you started Ollama for the trial, use `ollama stop gemma4:12b` with your model tag, then stop the foreground server with Ctrl+C. Run `moira down` in the workspace. See the [adapter source and manifest](https://github.com/moiraweave-labs/moiraweave/tree/main/examples/workloads/ollama) for the HTTP contract.
