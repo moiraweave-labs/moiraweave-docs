@@ -12,21 +12,26 @@ model you want, skip to [Create the agent](#create-the-agent).
 
 For a local Docker example, run the following in a fresh CLI workspace
 after setup. Set this entry in the workspace `.env` and run `moira up`
-to apply it. The hostname below matches the container name in the next step.
+to apply it. The hostname below matches the network alias in the next step.
 
 ```dotenv
 MOIRA_OLLAMA_URL=http://mw-ollama:11434
 ```
 
-With the workspace running, start Ollama on its Docker network. This
+With the workspace running, use Python 3 to read its Docker network name.
+The commands work with both project-specific networks and older workspaces
+that use the shared name `moiraweave-net`. Run only one of those older
+workspaces at a time.
+Run these commands from the workspace in the same shell. This
 example publishes no host port. Use a trusted development machine because
 other containers on the same network can also access the model server.
 
 ```bash
-docker run -d --name mw-ollama --network moiraweave-net \
-  -v mw-ollama-models:/root/.ollama ollama/ollama
-docker exec mw-ollama ollama pull gemma4:12b
-docker exec mw-ollama ollama list
+network=$(docker compose config --format json | python3 -c 'import json, sys; print(json.load(sys.stdin)["networks"]["moiraweave-net"]["name"])')
+docker run -d --name "$network-ollama" --network "$network" --network-alias mw-ollama \
+  -v "$network-ollama-models:/root/.ollama" ollama/ollama
+docker exec "$network-ollama" ollama pull gemma4:12b
+docker exec "$network-ollama" ollama list
 ```
 
 The example downloads model weights and runs on CPU. Choose a smaller
@@ -88,7 +93,7 @@ workspace so Docker can release the network. The named volume keeps
 the downloaded models.
 
 ```bash
-docker stop mw-ollama
-docker rm mw-ollama
+docker stop "$network-ollama"
+docker rm "$network-ollama"
 moira down
 ```
